@@ -1,62 +1,62 @@
-# 🏓 Ping Pong Game (Player vs. CPU)
+# Ping Pong Game (Player vs. CPU)
 
-A GUI implementation of the classic Pong game, developed in C++ to practice foundational programming skills and solidify Object-Oriented Programming (OOP) principles, featuring a basic Computer Player (CPU).
+A classic Pong game written in C++ with a graphical interface. I built it to practice core programming skills and Object-Oriented Programming (OOP), and it features a simple computer-controlled opponent.
 
-## ✨ Features
+## Features
 
-* **Single-Player Mode:** Play against an intelligent (CPU) opponent.
-* **Console Interface:** Simple and fast-paced gameplay using standard I/O.
-* **OOP Architecture:** Clear class separation for entity management and game logic.
+- Single-player mode against a CPU opponent
+- Graphical window with a green court, center line, and live score for both sides
+- Ball collision detection against both paddles
+- OOP design with separate classes for the player, the CPU, and the ball
 
-## 🛠️ Technology Stack
+## Tech Stack
 
-* **Language:** C++ (Utilizing standard libraries only)
-* **Build System:** [Specify your build system, e.g., GCC/G++ or makefile]
+- **Language:** C++
+- **Graphics:** raylib
 
-## 🧠 CPU Opponent Logic
+## CPU Opponent
 
-The right-side paddle is controlled by a Computer Player. The logic demonstrates basic decision-making:
+The right-side paddle is controlled by the computer. Each frame, the CPU receives the ball's y-coordinate and moves its paddle up or down to follow it. This keeps the logic simple and easy to follow.
 
-* **Tracking:** The CPU continuously tracks the **y-coordinate** of the moving `Ball` object.
-* **Movement:** The CPU decides to move its paddle **Up** or **Down** based on whether the ball is above or below its current paddle center.
-* **Difficulty:** [Optional: Briefly mention how the CPU's reaction speed or "smartness" is controlled, e.g., "The CPU has a slight delay to allow the player a chance to score."]
+## Object-Oriented Design
 
-## 💡 Object-Oriented Design (OOP) Implementation
-
-This project was structured using OOP concepts to manage the game state and entities efficiently. By modeling the paddles and ball as separate objects, the game logic remains modular.
-
-| OOP Concept | Application in this Project |
+| Concept | How it is used |
 | :--- | :--- |
-| **Encapsulation** | Used classes like `Ball` and `Paddle` to bundle data (position, direction, score) and methods (move, draw) together. Critically, the CPU logic is confined to the `CPUPaddle` object's methods. |
-| **Classes & Objects** | Key game elements are represented by dedicated classes: `Ball`, the player's `Paddle`, the `CPUPaddle`, and the overall `GameManager`. |
-| **Inheritance** | [**Crucial - If Applicable:** Did you create a generic `Paddle` class and then inherit from it to create a `PlayerPaddle` and a `CPUPaddle`? If so, highlight this: **"The `PlayerPaddle` and `CPUPaddle` classes inherit from a base `Paddle` class."**] |
-| **Abstraction** | The main game loop calls simple methods like `cpuPaddle.Update(ball)` without needing to know the complex internal logic of how the CPU determines its move. |
+| Classes and objects | `Player`, `Cpu`, and `Ball` are separate classes, each with its own position, size, and speed |
+| Encapsulation | Each class handles its own `Update` and `Draw` methods, so the main loop stays short |
+| Abstraction | The main loop calls `cpu.Update(ball.y)` without needing to know how the CPU decides its move |
 
-## 🚀 How to Run the Game
+## Getting Started
 
-1.  **Clone the Repository:**
-    ```bash
-    git clone [https://github.com/ZiZ0U1/Ping_Pong_Game.git](https://github.com/ZiZ0U1/Ping_Pong_Game.git)
-    cd Ping_Pong_Game
-    ```
+### 1. Clone the repository
 
-2.  **Compile the Code:**
-    ```bash
-    # If using g++ (most common)
-    g++ -o pingpong [List all your .cpp files here, e.g., main.cpp Ball.cpp Paddle.cpp CPUPaddle.cpp]
-    ```
+```bash
+git clone https://github.com/ZiZ0U1/Ping_Pong_Game.git
+cd Ping_Pong_Game
+```
 
-3.  **Execute the Game:**
-    ```bash
-    ./pingpong
-    ```
+### 2. Build
 
-## 🎮 Game Controls
+```bash
+g++ main.cpp -o pingpong -lraylib
+```
 
-| Action | Control Key |
+Raylib needs to be installed first. If your setup is different, link raylib in your compiler settings instead.
+
+### 3. Run
+
+```bash
+./pingpong
+```
+
+## Controls
+
+| Action | Key |
 | :--- | :--- |
-| **Move Up** | `[Key for Up, e.g., 'w']` |
-| **Move Down** | `[Key for Down, e.g., 's']` |
-| **Exit Game** | `[Key for Exit, e.g., 'x']` |
+| Move up | Up arrow |
+| Move down | Down arrow |
+| Exit | Close the window |
 
-***
+## Author
+
+ZiZ0U1
