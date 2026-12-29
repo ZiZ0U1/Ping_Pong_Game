@@ -16,7 +16,7 @@ A classic Pong game written in C++ with a graphical interface. I built it to pra
 
 ## CPU Opponent
 
-The right-side paddle is controlled by the computer. Each frame, the CPU receives the ball's y-coordinate and moves its paddle up or down to follow it. This keeps the logic simple and easy to follow.
+The left-side paddle is controlled by the computer. Each frame, the CPU receives the ball's y-coordinate and moves its paddle up or down to follow it. This keeps the logic simple and easy to follow.
 
 ## Object-Oriented Design
 
@@ -50,6 +50,8 @@ Raylib needs to be installed first. If your setup is different, link raylib in y
 ```
 
 ## Controls
+
+You play the right-side paddle.
 
 | Action | Key |
 | :--- | :--- |
